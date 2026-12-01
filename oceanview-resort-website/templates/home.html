@@ -27,7 +27,7 @@
     {# Home opens the Welcome page. The other links are placeholders until those pages exist. #}
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
       <a href="{% url 'welcome' %}">Home</a>
-      <a href="#">Room &amp; Suites</a>
+      <a href="{% url 'rooms' %}">Room &amp; Suites</a>
       <a href="{% url 'amenities' %}">Amenities</a>
       <a href="{% url 'special_rates' %}">Special Rates</a>
       <a href="{% url 'location' %}">Location</a>

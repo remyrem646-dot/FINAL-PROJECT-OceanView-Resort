@@ -23,6 +23,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.home, name="home"),
     path("welcome/", views.welcome, name="welcome"),
+    path("rooms/", views.rooms, name="rooms"),
     path("amenities/", views.amenities, name="amenities"),
     path("special_rates/", views.special_rates, name="special_rates"),
     path("location/", views.location, name="location"),

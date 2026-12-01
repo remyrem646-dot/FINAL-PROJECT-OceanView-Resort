@@ -1,5 +1,7 @@
 from django.shortcuts import render
 
+from .room_data import CONTACT, SUITES
+
 RATE_LABELS = {
     "government": "Government & Military Rate",
     "use_points": "Use Points",
@@ -41,3 +43,10 @@ def special_rates(request):
 
 def location(request):
     return render(request, "location.html")
+
+
+def rooms(request):
+    # Suite content comes from resort/room_data.py.
+    # Dynamic pricing hook: replace suite["price"] here with the computed
+    # rate (base rate + seasonal rules) before passing the list to the template.
+    return render(request, "rooms.html", {"suites": SUITES, "contact": CONTACT})
