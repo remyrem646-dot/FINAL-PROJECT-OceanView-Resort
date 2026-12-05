@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'css/location.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/location.css' %}?v=2" />
+  <link rel="stylesheet" href="{% static 'css/profile.css' %}?v=1" />
 </head>
 <body>
 
@@ -30,7 +31,7 @@
         <span class="side-label">Room &amp; Suites</span>
       </a>
       <a class="side-link" href="{% url 'amenities' %}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v9"/><path d="m8.5 9.5 3.5 3.5 3.5-3.5"/><path d="M4 14h16a8 6 0 0 1-16 0Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 2.8 4 6.2 0 12-4-5.8-3-9.2 0-12Z"/><path d="M11 16C6.5 16 3.5 13 4 8.5 8.5 9 11.5 11.5 11 16Z"/><path d="M13 16c4.5 0 7.5-3 7-7.5C15.5 9 12.5 11.5 13 16Z"/><path d="M5 19.5c4.6 2.4 9.4 2.4 14 0"/></svg>
         <span class="side-label">Amenities</span>
       </a>
       <a class="side-link" href="{% url 'special_rates' %}">
@@ -41,14 +42,25 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.8 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.2 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
         <span class="side-label">Location</span>
       </a>
-      <a class="side-link is-muted" href="#" aria-disabled="true">
+      <a class="side-link" href="{% url 'gallery' %}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17"/></svg>
         <span class="side-label">Gallery</span>
       </a>
     </div>
+
+  <!-- Profile: bottom of the side nav -->
+  <a class="side-link side-profile" href="#" aria-label="Profile">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.2c1.4-2.3 3.4-3.2 5.8-3.2s4.4.9 5.8 3.2"/></svg>
+    <span class="side-label">Profile</span>
+  </a>
   </nav>
 
   <main class="stage">
+    <a class="back-btn" id="backBtn" href="{% url 'welcome' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+      Back
+    </a>
+
     <div class="loc-grid">
 
       <!-- Wide map -->
@@ -86,11 +98,6 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
           </button>
         </div>
-
-        <!-- Next page (Gallery) – change href once that page exists -->
-        <a class="next-btn" href="#" aria-label="Next: Gallery">
-          <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h34"/><path d="m28 5 8 7-8 7"/></svg>
-        </a>
       </div>
 
     </div>

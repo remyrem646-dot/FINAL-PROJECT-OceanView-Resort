@@ -1,3 +1,7 @@
+/* ==========================================================
+   Ocean View – Location page
+   ========================================================== */
+
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -175,11 +179,12 @@ body::after {
 }
 
 .stage {
+  position: relative;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 2rem clamp(1rem, 4vw, 4rem) 2rem calc(var(--rail-w) + clamp(1.2rem, 4vw, 4rem));
+  padding: 5rem clamp(1rem, 4vw, 4rem) 2rem calc(var(--rail-w) + clamp(1.2rem, 4vw, 4rem));
 }
 
 .loc-grid {
@@ -331,3 +336,31 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* back button – top-left, clear of the cards */
+.back-btn {
+  position: absolute;
+  top: clamp(1.2rem, 4vh, 2rem);
+  left: calc(var(--rail-w) + clamp(1.2rem, 4vw, 4rem));
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem 1.2rem;
+  font-weight: 500;
+  font-size: .9rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(10, 18, 24, .55);
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  transition: background .2s ease, transform .2s var(--ease);
+}
+.back-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.back-btn:hover { background: rgba(60, 120, 150, .8); }
+.back-btn:hover svg { transform: translateX(-3px); }
+.back-btn:focus-visible { outline: 3px solid rgba(76, 184, 255, .8); outline-offset: 3px; }

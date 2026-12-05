@@ -547,3 +547,22 @@ input[type="password"]::-ms-clear { display: none; }
   line-height: 1.2;
   letter-spacing: 3px;
 }
+/* ================= Back arrow: top-left of the card ================= */
+.panel-top { margin-bottom: 1.4rem; }
+.card-footer { justify-content: flex-end; }   /* only the main button is left at the bottom */
+
+/* Back button: arrow + the word "Back" */
+.btn-icon {
+  width: auto;
+  height: 42px;
+  padding: 0 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.btn-icon svg { width: 30px; height: 14px; }

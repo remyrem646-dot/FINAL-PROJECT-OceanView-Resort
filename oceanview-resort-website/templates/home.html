@@ -24,14 +24,14 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
 
-    {# Home opens the Welcome page. The other links are placeholders until those pages exist. #}
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
       <a href="{% url 'welcome' %}">Home</a>
       <a href="{% url 'rooms' %}">Room &amp; Suites</a>
       <a href="{% url 'amenities' %}">Amenities</a>
       <a href="{% url 'special_rates' %}">Special Rates</a>
       <a href="{% url 'location' %}">Location</a>
-      <a href="#">Gallery</a>
+      <a href="{% url 'gallery' %}">Gallery</a>
+      <a href="#">Profile</a>
     </nav>
   </header>
 

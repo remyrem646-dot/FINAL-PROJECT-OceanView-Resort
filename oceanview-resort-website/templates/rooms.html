@@ -4,12 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Deluxe, Executive, Premium Ocean and Presidential suites at Ocean View Resort and Beach – Batangas" />
-  <title>Room &amp; Suites | Ocean View</title>
+  <meta name="description" content="Room and suites at Ocean View Resort and Beach – Batangas" />
+  <title>Room & Suites | Ocean View</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'css/rooms.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/rooms.css' %}?v=1" />
+  <link rel="stylesheet" href="{% static 'css/profile.css' %}?v=1" />
 </head>
 <body>
 
@@ -41,172 +42,54 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.8 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.2 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
         <span class="side-label">Location</span>
       </a>
-      <a class="side-link is-muted" href="#" aria-disabled="true">
+      <a class="side-link" href="{% url 'gallery' %}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17"/></svg>
         <span class="side-label">Gallery</span>
       </a>
     </div>
+
+  <!-- Profile: bottom of the side nav -->
+  <a class="side-link side-profile" href="#" aria-label="Profile">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.2c1.4-2.3 3.4-3.2 5.8-3.2s4.4.9 5.8 3.2"/></svg>
+    <span class="side-label">Profile</span>
+  </a>
   </nav>
 
-  <main class="stage" id="stage">
+  <main class="stage">
+    <a class="back-btn" id="backBtn" href="{% url 'welcome' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+      Back
+    </a>
 
-    <!-- ================= 1. SUITE LIST (2 suites per page) ================= -->
-    <section class="view view-list" id="view-list" aria-labelledby="list-title">
-      <h1 class="visually-hidden" id="list-title">Room &amp; Suites</h1>
+    <section class="rooms-card" aria-labelledby="rooms-title">
+      <h1 class="rooms-title" id="rooms-title">Room &amp; Suites</h1>
 
-      <div class="carousel" id="carousel">
-        <button type="button" class="car-arrow car-prev" id="car-prev" aria-label="Previous suites">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-        </button>
-
-        <div class="car-viewport" id="car-viewport">
-          <div class="car-track" id="car-track">
-            {% for s in suites %}
-            <article class="suite-card" data-slug="{{ s.slug }}">
-              <h2 class="card-title">{{ s.title }}<br />Suite</h2>
-              <div class="card-frame">
-                <img src="{% static s.cover %}" alt="{{ s.title }} Suite" loading="lazy" />
-                <button type="button" class="btn btn-dark card-btn" data-open="{{ s.slug }}">
-                  Explore now<span class="visually-hidden">: {{ s.title }} Suite</span>
-                </button>
-              </div>
-            </article>
-            {% endfor %}
-          </div>
+      <div class="rooms-body">
+        <div class="room-photos">
+          <button type="button" class="room-photo" aria-label="Enlarge photo: bedroom">
+            <img src="{% static 'img/room1.jpg' %}" alt="Bedroom with wooden interior and a view of the sea" />
+          </button>
+          <button type="button" class="room-photo" aria-label="Enlarge photo: sea-view room">
+            <img src="{% static 'img/room2.jpg' %}" alt="Room with large windows facing the beach" />
+          </button>
         </div>
 
-        <button type="button" class="car-arrow car-next" id="car-next" aria-label="Next suites">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-        </button>
-      </div>
-
-      <div class="car-dots" id="car-dots" role="tablist" aria-label="Suite pages"></div>
-    </section>
-
-    {% for s in suites %}
-    <!-- ================= 2. {{ s.title|upper }} SUITE – DESCRIPTION ================= -->
-    <section class="view view-detail" id="detail-{{ s.slug }}" data-suite="{{ s.slug }}" aria-labelledby="dt-{{ s.slug }}" hidden>
-      <h2 class="big-title" id="dt-{{ s.slug }}" tabindex="-1">{{ s.title }} Suite</h2>
-
-      <div class="glass detail-card">
-        <p class="detail-copy">{{ s.description }}</p>
-
-        <figure class="detail-photo">
-          <img src="{% static s.hero %}" alt="Inside the {{ s.title }} Suite" />
-          <button type="button" class="btn btn-dark photo-btn" data-go="{{ s.slug }}/more">See more</button>
-        </figure>
-      </div>
-
-      <div class="foot">
-        <button type="button" class="back-btn" data-back>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></svg>
-          All suites
-        </button>
+        <div class="rooms-copy">
+          <p class="rooms-text">From breathtaking views to premium amenities, our rooms are designed to elevate your stay.</p>
+          {# Change this link to your booking page when it exists #}
+          <a class="book-btn" href="{% url 'special_rates' %}">Book a room</a>
+        </div>
       </div>
     </section>
-
-    <!-- ================= 3. {{ s.title|upper }} SUITE – PHOTOS + DETAILS / BOOKING ================= -->
-    <section class="view view-gallery" id="gallery-{{ s.slug }}" data-suite="{{ s.slug }}" data-mode="specs" aria-labelledby="gt-{{ s.slug }}" hidden>
-      <h2 class="big-title" id="gt-{{ s.slug }}" tabindex="-1">{{ s.title }} Suite</h2>
-
-      <div class="glass gallery-card">
-        <div class="photo-grid">
-          {% for img in s.gallery %}
-          <button type="button" class="photo" data-index="{{ forloop.counter0 }}" aria-label="Enlarge photo {{ forloop.counter }} of the {{ s.title }} Suite">
-            <img src="{% static img %}" alt="{{ s.title }} Suite photo {{ forloop.counter }}" loading="lazy" />
-          </button>
-          {% endfor %}
-        </div>
-
-        <!-- details (See more) -->
-        <div class="side side-specs">
-          <dl class="specs">
-            {% for label, value in s.specs %}
-            <div class="spec">
-              <dt>{{ label }}</dt>
-              <dd>{{ value }}</dd>
-            </div>
-            {% endfor %}
-          </dl>
-          <button type="button" class="btn btn-dark side-btn" data-go="{{ s.slug }}/explore">Explore</button>
-        </div>
-
-        <!-- booking options (Explore) -->
-        <div class="side side-actions">
-          <button type="button" class="btn btn-glass" data-contact="call">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>
-            Call us to book
-          </button>
-          <button type="button" class="btn btn-glass" data-contact="email">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
-            Email us to book
-          </button>
-          <a class="btn btn-glass" href="{% url 'special_rates' %}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.6 9.6l5.8-.8L12 3.5Z"/></svg>
-            Select rates
-          </a>
-          <p class="price-chip">Starts from <strong>&#8369; {{ s.price|floatformat:"0g" }}</strong> <span>/ night</span></p>
-          {# TODO (booking form): point this button to your booking-form URL, e.g. href="{% url 'booking' %}?suite={{ s.slug }}" #}
-          <a class="btn btn-dark" href="#book-{{ s.slug }}" data-book="{{ s.slug }}">Book now</a>
-        </div>
-      </div>
-
-      <div class="foot">
-        <button type="button" class="back-btn" data-back>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></svg>
-          <span data-back-label>Back</span>
-        </button>
-      </div>
-    </section>
-    {% endfor %}
-
   </main>
 
-  <!-- ================= CALL / EMAIL TO BOOK (pop-up) ================= -->
-  <div class="modal" id="contact-modal" hidden>
-    <div class="modal-box glass" role="dialog" aria-modal="true" aria-labelledby="modal-label">
-      <span class="chip" id="modal-label">Call us to book</span>
-
-      <div class="modal-body" data-kind="call">
-        <a class="contact-line" href="tel:{{ contact.phone_href }}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>
-          {{ contact.phone_display }}
-        </a>
-      </div>
-      <div class="modal-body" data-kind="email" hidden>
-        <a class="contact-line contact-mail" href="mailto:{{ contact.email }}?subject=Room%20reservation%20inquiry">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
-          {{ contact.email }}
-        </a>
-      </div>
-
-      <p class="modal-text">
-        Our support team is committed to providing prompt and attentive service. Contact us
-        for any concerns about your reservation, room availability, or special requests, and
-        we will be glad to assist you with your stay at Ocean View.
-      </p>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-glass btn-sm" id="copy-btn">Copy</button>
-        <button type="button" class="btn btn-dark btn-sm" id="modal-close">Explore</button>
-      </div>
-    </div>
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="viewer-close" id="viewerClose" aria-label="Close photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14"/><path d="M19 5 5 19"/></svg>
+    </button>
+    <img id="viewerImg" alt="" />
   </div>
 
-  <!-- ================= PHOTO VIEWER ================= -->
-  <div class="lightbox" id="lightbox" hidden>
-    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close photo">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
-    </button>
-    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-    </button>
-    <img id="lb-img" src="" alt="" />
-    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next photo">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-    </button>
-  </div>
-
-  <script src="{% static 'js/rooms.js' %}"></script>
+  <script src="{% static 'js/rooms.js' %}" defer></script>
 </body>
 </html>

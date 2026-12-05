@@ -1,3 +1,7 @@
+/* ==========================================================
+   Ocean View – Amenities & Policies
+   ========================================================== */
+
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -155,6 +159,7 @@ body {
   min-height: 100svh;
   display: flex;
   align-items: center;
+  justify-content: center;   /* centers the cards */
   overflow: hidden;
   padding:
     clamp(1.5rem, 5vh, 3rem)
@@ -306,20 +311,26 @@ body {
    AMENITY TILES
    ========================================================== */
 .amenity-grid {
+  --cols: 5;
+  --gap-x: clamp(.8rem, 1.6vw, 1.6rem);
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(1.4rem, 3vw, 2.2rem) clamp(.8rem, 1.6vw, 1.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;          /* keeps every row centered */
+  gap: clamp(1.4rem, 3vw, 2.2rem) var(--gap-x);
   margin-top: 2.2rem;
 }
 
 .amenity {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols));
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: .9rem;
   text-align: center;
+  cursor: pointer;
 }
+.amenity:focus-visible { outline: 3px solid rgba(255, 255, 255, .85); outline-offset: 6px; border-radius: 12px; }
 
 .amenity-icon {
   display: grid;
@@ -391,17 +402,191 @@ body {
 }
 .policy p { font-size: 1rem; line-height: 1.7; color: #eef4f7; }
 
+
+/* ==========================================================
+   FULL-SCREEN AMENITY PAGES (Spa & Wellness, Infinity Pool, ...)
+   ========================================================== */
+.detail {
+  position: fixed;
+  inset: 0;
+  z-index: 10;                       /* below the side nav (30) */
+  display: flex;
+  align-items: flex-end;
+  padding:
+    2rem
+    clamp(1rem, 4vw, 4rem)
+    clamp(5.5rem, 12vh, 7rem)
+    calc(var(--rail-w) + clamp(1.5rem, 4vw, 4rem));
+  background:
+    linear-gradient(180deg, rgba(5, 10, 14, 0) 38%, rgba(5, 10, 14, .82) 100%),
+    var(--photo) center / cover no-repeat,
+    #1a1410;
+  animation: fade .6s ease both;
+}
+.detail[hidden] { display: none; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.detail-copy { max-width: min(100%, 880px); }
+
+.detail-title {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #f6c98a;                    /* warm gold – change here */
+  text-shadow: 0 3px 22px rgba(0, 0, 0, .6);
+}
+.detail-title:focus { outline: none; }
+
+.detail-text {
+  max-width: 58ch;
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .75);
+}
+
+/* "More amenities" page: three photo cards */
+.detail-more {
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(8, 10, 12, .7), rgba(8, 10, 12, .35)),
+    var(--photo) center / cover no-repeat,
+    #1a1410;
+}
+.detail-more .detail-copy { width: 100%; max-width: 1100px; margin: 0 auto; }
+
+.photo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.8rem);
+}
+.photo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: min(58vh, 460px);
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .55)),
+    var(--photo) center / cover no-repeat,
+    #20303a;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  transition: transform .3s var(--ease), box-shadow .3s ease;
+}
+.photo-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(0, 0, 0, .55); }
+
+.pc-icon {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  display: grid; place-items: center;
+  width: 54px; height: 54px;
+  color: var(--sky);
+  background: rgba(10, 14, 18, .55);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+}
+.pc-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.photo-caption {
+  padding: .85rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  background: rgba(10, 14, 18, .6);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+}
+
+/* back / previous / next controls */
+.detail-nav {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(1rem, 4vh, 2rem);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.detail-nav[hidden] { display: none; }
+
+.dn-back,
+.dn-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: #fff;
+  background: rgba(10, 14, 18, .55);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+}
+.dn-back {
+  padding: .7rem 1.1rem;
+  font: inherit;
+  font-weight: 500;
+  font-size: .85rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s var(--ease);
+}
+.dn-back svg { width: 34px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.dn-back:hover { background: rgba(60, 120, 150, .8); }
+.dn-back:hover svg { transform: translateX(-4px); }
+
+.dn-pager { padding: .3rem; }
+.dn-btn {
+  display: grid; place-items: center;
+  width: 44px; height: 40px;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s var(--ease);
+}
+.dn-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dn-btn:hover { background: rgba(30, 155, 232, .75); transform: translateY(-1px); }
+.dn-count { min-width: 3.6rem; text-align: center; font-size: .9rem; font-weight: 500; letter-spacing: .12em; }
+.dn-back:focus-visible, .dn-btn:focus-visible { outline: 3px solid rgba(255, 255, 255, .85); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .photo-cards { grid-template-columns: 1fr; }
+  .photo-card { height: 200px; }
+  .detail-more { align-items: flex-start; overflow-y: auto; padding-top: 2rem; padding-bottom: 7rem; }
+}
+
 /* ==========================================================
    RESPONSIVE
    ========================================================== */
 @media (max-width: 900px) {
   .stage { align-items: flex-start; padding-top: 2rem; }
-  .amenity-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .amenity-grid { --cols: 3; }
 }
 
 @media (max-width: 640px) {
   .policy-grid { grid-template-columns: 1fr; }
-  .amenity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amenity-grid { --cols: 2; }
 }
 
 @media (max-width: 560px) {
@@ -414,4 +599,14 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Back buttons: top-left of the card / page ---------- */
+.panel-top { margin-bottom: 1.6rem; }
+.panel-foot { justify-content: flex-end; }          /* only "View policies/amenities" is left down here */
+
+.dn-back {                                           /* amenity pages: "All amenities" at the top-left */
+  position: fixed;
+  top: clamp(1.2rem, 5vh, 2.4rem);
+  left: calc(var(--rail-w) + clamp(1.2rem, 3vw, 2.5rem));
 }

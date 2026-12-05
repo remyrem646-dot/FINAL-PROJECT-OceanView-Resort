@@ -27,4 +27,5 @@ urlpatterns = [
     path("amenities/", views.amenities, name="amenities"),
     path("special_rates/", views.special_rates, name="special_rates"),
     path("location/", views.location, name="location"),
+    path("gallery/", views.gallery, name="gallery")
 ]

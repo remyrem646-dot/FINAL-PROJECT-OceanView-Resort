@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'css/special-rates.css' %}?v=4" />
+  <link rel="stylesheet" href="{% static 'css/special-rates.css' %}?v=6" />
+  <link rel="stylesheet" href="{% static 'css/profile.css' %}?v=1" />
 </head>
 <body>
 
@@ -41,11 +42,17 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.8 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.2 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
         <span class="side-label">Location</span>
       </a>
-      <a class="side-link is-muted" href="#" aria-disabled="true">
+      <a class="side-link" href="{% url 'gallery' %}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17"/></svg>
         <span class="side-label">Gallery</span>
       </a>
     </div>
+
+  <!-- Profile: bottom of the side nav -->
+  <a class="side-link side-profile" href="#" aria-label="Profile">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.2c1.4-2.3 3.4-3.2 5.8-3.2s4.4.9 5.8 3.2"/></svg>
+    <span class="side-label">Profile</span>
+  </a>
   </nav>
 
   <main class="stage">
@@ -55,6 +62,12 @@
 
       <!-- ---------- PANEL 1: choose rates ---------- -->
       <section class="panel" id="panelMain" aria-labelledby="mainTitle" {% if submitted %}hidden{% endif %}>
+        <div class="panel-top">
+          <button type="button" class="btn-icon" id="mainBack" aria-label="Go back">
+            <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M38 8H3"/><path d="M9.5 2 3 8l6.5 6"/></svg>
+            <span>Back</span>
+          </button>
+        </div>
         <h1 class="card-title" id="mainTitle">Special Rates</h1>
         <p class="card-hint">Choose the rate you qualify for, or enter a code.</p>
 
@@ -110,16 +123,18 @@
         <p class="form-error" id="mainError" role="alert" hidden></p>
 
         <div class="card-footer">
-          <button type="button" class="btn-icon" id="mainBack" aria-label="Go back">
-           <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M38 8H3"/><path d="M9.5 2 3 8l6.5 6"/></svg>
-           </button>
-          </button>
           <button type="button" class="btn btn-primary" id="mainConfirm">Confirm</button>
         </div>
       </section>
 
       <!-- ---------- PANEL 2: steps for the chosen rates (built by special-rates.js) ---------- -->
       <section class="panel" id="panelFlow" aria-labelledby="flowTitle" hidden>
+        <div class="panel-top">
+          <button type="button" class="btn-icon" id="flowBack" aria-label="Previous step">
+            <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M38 8H3"/><path d="M9.5 2 3 8l6.5 6"/></svg>
+            <span>Back</span>
+          </button>
+        </div>
         <p class="step-counter" id="flowCounter"></p>
         <h1 class="card-title" id="flowTitle"></h1>
 
@@ -128,9 +143,6 @@
         <p class="form-error" id="flowError" role="alert" hidden></p>
 
         <div class="card-footer">
-          <button type="button" class="btn-icon" id="flowBack" aria-label="Previous step">
-           <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M38 8H3"/><path d="M9.5 2 3 8l6.5 6"/></svg>
-            </button>
           <button type="button" class="btn btn-primary" id="flowNext">Confirm</button>
         </div>
       </section>

@@ -12,6 +12,15 @@
   document.addEventListener('click', (e) => { if (!rail.contains(e.target)) rail.classList.remove('is-open'); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') rail.classList.remove('is-open'); });
 
+  /* ---- back: return to the page the visitor came from, otherwise Home ---- */
+  const backBtn = document.getElementById('backBtn');
+  backBtn.addEventListener('click', (e) => {
+    if (document.referrer.startsWith(location.origin) && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+
   /* ---- copy buttons ---- */
   const toast = document.getElementById('toast');
   let toastTimer;
